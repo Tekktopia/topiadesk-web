@@ -4,28 +4,41 @@ import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
 import 'lenis/dist/lenis.css';
 import './globals.css';
+import { KEYWORDS, SITE_DESCRIPTION, SITE_NAME, SITE_URL, jsonLdString, siteJsonLd } from './_lib/seo';
+
+const HOME_TITLE = 'TopiaDesk | Customer Support & CRM Software for African Businesses';
 
 export const metadata: Metadata = {
-  title: 'TopiaDesk CRM',
-  description:
-    'Topiadesk CRM -  the super-fast customer support platform built for the way your business actually works',
+  metadataBase: new URL(SITE_URL),
+  title: { default: HOME_TITLE, template: `%s | ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  keywords: KEYWORDS,
+  applicationName: SITE_NAME,
+  authors: [{ name: 'Tekktopia Limited', url: 'https://www.tekktopia.com' }],
+  creator: 'Tekktopia Limited',
+  publisher: 'Tekktopia Limited',
+  alternates: { canonical: '/' },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 },
+  },
   icons: {
     icon: [{ url: '/icons/icon.png', type: 'image/png' }],
     apple: [{ url: '/icons/icon.png', type: 'image/png' }],
   },
   openGraph: {
-    title: 'TopiaDesk CRM',
-    description:
-      'Topiadesk CRM -  the super-fast customer support platform built for the way your business actually works',
-    siteName: 'TopiaDesk CRM',
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630 }],
+    title: HOME_TITLE,
+    description: SITE_DESCRIPTION,
+    url: '/',
+    siteName: SITE_NAME,
+    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'TopiaDesk customer support and CRM' }],
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'TopiaDesk CRM',
-    description:
-      'Topiadesk CRM -  the super-fast customer support platform built for the way your business actually works',
+    title: HOME_TITLE,
+    description: SITE_DESCRIPTION,
     images: ['/og-image.jpg'],
   },
 };
@@ -55,6 +68,7 @@ export default function RootLayout({
     <html lang="en" className="light" suppressHydrationWarning>
       <body suppressHydrationWarning className="antialiased">
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(siteJsonLd) }} />
         {children}
       </body>
     </html>

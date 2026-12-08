@@ -1789,11 +1789,11 @@ function Hero() {
               />
             </span>
             <br />
-            customer support platform
+            customer support &amp; CRM platform
           </h1>
 
           <p className="mx-auto mt-6 max-w-[620px] text-balance text-[14px] leading-6 text-black/48 sm:text-[15px] dark:text-white/50">
-            Helpdesk, WhatsApp, SLA monitoring and IT assets in one beautifully simple workspace
+            Helpdesk, WhatsApp, customer records, SLA monitoring and IT assets in one simple workspace
             built for modern African teams.
           </p>
 

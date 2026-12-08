@@ -17,9 +17,10 @@ import { HandDrawnUnderline } from '../_components/hand-drawn-underline';
 import { ThemeToggle } from '../_components/theme-toggle';
 
 export const metadata: Metadata = {
-  title: 'Request a demo — Topiadesk',
+  title: 'Request a demo',
   description:
-    'Book a personalised Topiadesk demo and see how your team can manage support, operations and infrastructure from one workspace.',
+    'Book a personalised TopiaDesk demo and see how your team can run customer support, CRM and IT assets from one workspace.',
+  alternates: { canonical: '/contact' },
 };
 
 const HIGHLIGHTS = [
