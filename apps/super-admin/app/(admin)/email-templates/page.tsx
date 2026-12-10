@@ -366,7 +366,7 @@ export default function EmailTemplatesPage() {
               <div className="mx-auto max-w-2xl rounded-xl border bg-white shadow-sm">
                 {/* From / To */}
                 <div className="border-b px-5 py-3 text-xs">
-                  <p><span className="text-muted-foreground">From:</span> <span className="font-medium">Topiadesk &lt;hello@topiadesk.com&gt;</span></p>
+                  <p><span className="text-muted-foreground">From:</span> <span className="font-medium">Topiadesk &lt;info@topiadesk.com&gt;</span></p>
                   <p><span className="text-muted-foreground">To:</span> <span className="font-medium">{'{{userEmail}}'}</span></p>
                   <p><span className="text-muted-foreground">Subject:</span> <span className="font-semibold">{selected.subject}</span></p>
                 </div>
