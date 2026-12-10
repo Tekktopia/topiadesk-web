@@ -10,7 +10,6 @@ import {
   Bell,
   Check,
   CheckCircle2,
-  ChevronDown,
   CircleUserRound,
   Clock3,
   Headphones,
@@ -45,14 +44,13 @@ import {
   MotionConfig,
   motion,
   useMotionValue,
-  useMotionValueEvent,
-  useScroll,
   useSpring,
 } from 'motion/react';
 import { ReactLenis } from 'lenis/react';
 import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import { HandDrawnUnderline } from './_components/hand-drawn-underline';
-import { ThemeToggle } from './_components/theme-toggle';
+import { SiteFooter } from './_components/site-footer';
+import { SiteHeader } from './_components/site-header';
 
 const TRIAL_URL = '/signup';
 
@@ -413,191 +411,6 @@ function WhatsAppIcon({ className }: { className?: string }) {
       <path d="M4 20l1.3-3.9A7.9 7.9 0 1 1 8.6 19L4 20Z" />
       <path d="M9 10.5c0 2.5 2 4.5 4.5 4.5.5 0 1-.6.8-1.1l-.3-.7c-.15-.35-.55-.5-.9-.35-.25.1-.5.15-.6.05-.6-.6-1.4-1.4-2-2-.1-.1-.05-.35.05-.6.15-.35 0-.75-.35-.9l-.7-.3c-.5-.2-1.1.3-1.1.8Z" />
     </svg>
-  );
-}
-
-function LinkedInIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
-      <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-    </svg>
-  );
-}
-
-function XIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
-}
-
-function InstagramIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={className}>
-      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-    </svg>
-  );
-}
-
-const SOCIALS = [
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/company/tekktopia/', icon: LinkedInIcon },
-  { label: 'X', href: 'https://x.com/tekktopialtd/', icon: XIcon },
-  { label: 'Instagram', href: 'https://www.instagram.com/tekktopia/', icon: InstagramIcon },
-];
-
-function BrandMark() {
-  return (
-    <Link href="/" className="flex items-center gap-2.5">
-      <Image
-        src="/icons/icon.png"
-        alt="Topiadesk"
-        width={32}
-        height={32}
-        priority
-        className="h-8 w-8 object-contain"
-      />
-
-      <span className="text-[16px] font-bold tracking-[-0.03em] text-[#111111] dark:text-white">
-        Topiadesk
-      </span>
-    </Link>
-  );
-}
-
-function Navigation() {
-  const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
-  const lastScrollY = useRef(0);
-
-  useMotionValueEvent(scrollY, 'change', (latest) => {
-    const delta = latest - lastScrollY.current;
-
-    if (latest < 90) {
-      // Near the top: always show the bar.
-      setHidden(false);
-    } else if (delta > 4) {
-      // Scrolling down: dissolve the bar away.
-      setHidden(true);
-    } else if (delta < -4) {
-      // Scrolling up: reveal the bar.
-      setHidden(false);
-    }
-
-    lastScrollY.current = latest;
-  });
-
-  return (
-    <motion.header
-      className="sticky top-0 z-50 px-3 pt-3 sm:px-4"
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: hidden ? -120 : 0, opacity: 1 }}
-      transition={{ duration: 0.4, ease: EASE_OUT }}
-    >
-      <div className="mx-auto flex h-[58px] max-w-[980px] items-center justify-between rounded-full border border-black/[0.08] bg-white/95 pl-5 pr-3 shadow-[0_10px_35px_rgba(0,0,0,0.14)] backdrop-blur-md transition-colors duration-300 dark:border-white/[0.12] dark:bg-[#1B1B29]/95">
-        <BrandMark />
-
-        <nav className="hidden items-center gap-6 lg:flex">
-          {/* Product dropdown (hover) → Features / Capabilities */}
-          <div className="group relative">
-            <button
-              type="button"
-              className="flex items-center gap-1 text-[13px] font-medium text-black/65 transition hover:text-black dark:text-white/60 dark:hover:text-white"
-            >
-              Product
-              <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200 group-hover:rotate-180" />
-            </button>
-
-            <div className="invisible absolute left-1/2 top-full z-50 w-64 -translate-x-1/2 pt-3 opacity-0 transition-all duration-200 group-hover:visible group-hover:opacity-100">
-              <div className="rounded-2xl border border-black/[0.07] bg-white p-2 shadow-[0_16px_44px_rgba(0,0,0,0.14)] dark:border-white/[0.1] dark:bg-[#1B1B29]">
-                <Link
-                  href="#features"
-                  className="flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[var(--brand-orange-soft)] dark:hover:bg-white/[0.06]"
-                >
-                  <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#FDE7CE] text-[#B96A0A]">
-                    <Sparkles className="h-4 w-4" />
-                  </span>
-                  <span>
-                    <span className="block text-[13px] font-semibold text-black dark:text-white">
-                      Features
-                    </span>
-                    <span className="block text-[11px] text-black/45 dark:text-white/45">
-                      Everyday tools your team uses
-                    </span>
-                  </span>
-                </Link>
-
-                <Link
-                  href="#capabilities"
-                  className="flex items-start gap-3 rounded-xl px-3 py-2.5 transition-colors hover:bg-[var(--brand-blue-soft)] dark:hover:bg-white/[0.06]"
-                >
-                  <span className="mt-0.5 grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-[#D7E9F7] text-[#0F63A0]">
-                    <ShieldCheck className="h-4 w-4" />
-                  </span>
-                  <span>
-                    <span className="block text-[13px] font-semibold text-black dark:text-white">
-                      Capabilities
-                    </span>
-                    <span className="block text-[11px] text-black/45 dark:text-white/45">
-                      What makes the platform different
-                    </span>
-                  </span>
-                </Link>
-              </div>
-            </div>
-          </div>
-
-          <Link
-            href="#channels"
-            className="text-[13px] font-medium text-black/65 transition hover:text-black dark:text-white/60 dark:hover:text-white"
-          >
-            Channels
-          </Link>
-
-          <Link
-            href="#customers"
-            className="text-[13px] font-medium text-black/65 transition hover:text-black dark:text-white/60 dark:hover:text-white"
-          >
-            Customers
-          </Link>
-
-          <Link
-            href="#resources"
-            className="text-[13px] font-medium text-black/65 transition hover:text-black dark:text-white/60 dark:hover:text-white"
-          >
-            Resources
-          </Link>
-        </nav>
-
-        <div className="flex items-center gap-3">
-          <ThemeToggle />
-
-          <MotionLink
-            href="/contact"
-            initial="rest"
-            whileHover="hover"
-            whileTap={{ scale: 0.96 }}
-            className="relative hidden text-[12px] font-semibold text-black/75 transition-colors hover:text-black sm:block dark:text-white/70 dark:hover:text-white"
-          >
-            Book a demo
-            <HandDrawnUnderline
-              trigger="hover"
-              color="#F5901F"
-              strokeWidth={4}
-              className="pointer-events-none absolute -bottom-1.5 left-0 h-[6px] w-full"
-            />
-          </MotionLink>
-
-          <MotionLink
-            href={TRIAL_URL}
-            whileTap={{ scale: 0.96 }}
-            className="rounded-full bg-[var(--brand-orange)] px-5 py-2.5 text-[12px] font-semibold text-[#111111] shadow-[0_5px_15px_rgba(245,144,31,0.35)] transition-colors duration-200 hover:bg-[var(--brand-orange-hover)]"
-          >
-            Get started
-          </MotionLink>
-        </div>
-      </div>
-    </motion.header>
   );
 }
 
@@ -2554,103 +2367,6 @@ function Capabilities() {
   );
 }
 
-function Footer() {
-  return (
-    <footer className="border-t border-black/[0.06] bg-[#FCFBF8] transition-colors duration-300 dark:border-white/[0.08] dark:bg-[#0F0F1A]">
-      <Reveal className="mx-auto max-w-[1180px] px-5 py-12 sm:px-8" y={18} amount={0.15}>
-        <div className="flex flex-col gap-10 sm:flex-row sm:items-start sm:justify-between">
-          <div className="max-w-[290px]">
-            <BrandMark />
-            <p className="mt-4 text-[11px] leading-5 text-black/38 dark:text-white/40">
-              Unified customer support, monitoring and IT operations for modern teams.
-            </p>
-
-            {/* Social links */}
-            <div className="mt-6 flex items-center gap-2.5">
-              {SOCIALS.map(({ label, href, icon: SocialIcon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="grid h-9 w-9 place-items-center rounded-full border border-black/[0.08] bg-white text-black/45 transition-colors hover:border-[var(--brand-orange)] hover:text-[var(--brand-orange-active)] dark:border-white/[0.12] dark:bg-[#1B1B29] dark:text-white/50 dark:hover:text-[var(--brand-orange)]"
-                >
-                  <SocialIcon className="h-4 w-4" />
-                </a>
-              ))}
-            </div>
-
-            {/* Powered by Tekktopia */}
-            <a
-              href="https://www.tekktopia.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Powered by Tekktopia"
-              className="mt-6 inline-flex items-center gap-2 opacity-90 transition-opacity hover:opacity-100"
-            >
-              <span className="text-[10px] font-medium text-black/35 dark:text-white/40">
-                Powered by
-              </span>
-              <span className="inline-flex rounded-md dark:bg-white/95 dark:px-1.5 dark:py-1">
-                <Image
-                  src="/tekktopia-logo.png"
-                  alt="Tekktopia"
-                  width={90}
-                  height={35}
-                  className="h-10 w-auto"
-                />
-              </span>
-            </a>
-          </div>
-
-          <div className="grid grid-cols-2 gap-x-14 gap-y-8 sm:grid-cols-3">
-            {[
-              {
-                heading: 'Product',
-                links: ['Helpdesk', 'WhatsApp', 'SLA', 'Assets'],
-              },
-              {
-                heading: 'Company',
-                links: ['About', 'Customers', 'Contact', 'Security'],
-              },
-              {
-                heading: 'Legal',
-                links: ['Privacy', 'Terms', 'Status'],
-              },
-            ].map((column) => (
-              <div key={column.heading}>
-                <p className="mb-4 text-[9px] font-bold uppercase tracking-[0.13em] text-black/45 dark:text-white/45">
-                  {column.heading}
-                </p>
-
-                <ul className="space-y-2.5">
-                  {column.links.map((link) => (
-                    <li key={link}>
-                      <Link
-                        href="#"
-                        className="text-[10px] font-medium text-black/35 transition hover:text-black dark:text-white/40 dark:hover:text-white"
-                      >
-                        {link}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-12 flex flex-col gap-4 border-t border-black/[0.06] pt-6 text-[9px] text-black/30 sm:flex-row sm:items-center sm:justify-between dark:border-white/[0.08] dark:text-white/30">
-          <span>© {new Date().getFullYear()} Tekktopia Ltd. All rights reserved.</span>
-
-          <span>Built for support teams that care about the experience.</span>
-        </div>
-      </Reveal>
-    </footer>
-  );
-}
-
 export default function HomePage() {
   return (
     <>
@@ -2669,7 +2385,7 @@ export default function HomePage() {
 
       <MotionConfig reducedMotion="user">
         <div className="min-h-screen bg-[#FCFBF8] text-[#111111] transition-colors duration-300 dark:bg-[#0F0F1A] dark:text-white">
-          <Navigation />
+          <SiteHeader />
           <main>
             <Hero />
             {/* <CustomerStrip /> */}
@@ -2680,7 +2396,7 @@ export default function HomePage() {
             {/* <Testimonials /> */}
             <FinalCta />
           </main>
-          <Footer />
+          <SiteFooter />
         </div>
       </MotionConfig>
     </>

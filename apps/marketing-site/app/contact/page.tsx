@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { DemoRequestForm } from '../_components/demo-request-form';
 import { HandDrawnUnderline } from '../_components/hand-drawn-underline';
+import { SiteFooter } from '../_components/site-footer';
 import { ThemeToggle } from '../_components/theme-toggle';
 
 export const metadata: Metadata = {
@@ -469,29 +470,6 @@ function Expectations() {
   );
 }
 
-function Footer() {
-  return (
-    <footer className="border-t border-black/[0.055] bg-[#FCFBF8] transition-colors duration-300 dark:border-white/[0.08] dark:bg-[#0F0F1A]">
-      <div className="mx-auto flex max-w-[1240px] flex-col gap-6 px-5 py-8 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <BrandMark />
-
-        <div className="flex flex-col gap-3 text-[9px] text-black/30 sm:items-end dark:text-white/35">
-          <p>
-            &copy; {new Date().getFullYear()} Tekktopia Ltd. All rights reserved.
-          </p>
-
-          <Link
-            href="/"
-            className="font-semibold text-black/45 transition-colors hover:text-black dark:text-white/50 dark:hover:text-white"
-          >
-            Back to topiadesk.com
-          </Link>
-        </div>
-      </div>
-    </footer>
-  );
-}
-
 export default function ContactPage() {
   return (
     <div className="min-h-screen bg-[#FCFBF8] text-[#111111] transition-colors duration-300 dark:bg-[#0F0F1A] dark:text-white">
@@ -518,7 +496,7 @@ export default function ContactPage() {
         <Expectations />
       </main>
 
-      <Footer />
+      <SiteFooter />
     </div>
   );
 }
