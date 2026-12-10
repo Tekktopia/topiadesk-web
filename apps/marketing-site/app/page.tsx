@@ -1616,7 +1616,7 @@ function Hero() {
               whileTap={{ scale: 0.96 }}
               className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[var(--brand-orange)] px-6 text-[12px] font-semibold text-[#111111] shadow-[0_8px_25px_rgba(245,144,31,0.35)] transition-colors duration-200 hover:bg-[var(--brand-orange-hover)]"
             >
-              Get started — for free
+              Get started for free
               <ArrowRight className="h-3.5 w-3.5" />
             </MotionLink>
 
