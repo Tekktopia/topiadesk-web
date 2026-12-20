@@ -1600,7 +1600,7 @@ function Hero() {
                 delay={0.55}
                 className="pointer-events-none absolute -bottom-1 left-0 h-[0.22em] w-full sm:h-[0.2em]"
               />
-            </span>
+            </span>{' '}
             <br />
             customer support &amp; CRM platform
           </h1>
